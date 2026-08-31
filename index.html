@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DirectMessage · Neumorphic Design</title>
+  <!-- Font & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e0e5ec;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      padding: 2rem;
+      color: #2d2d3f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* Neumorphism base */
+    .neu-card {
+      background: #e0e5ec;
+      border-radius: 48px;
+      box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6),
+                  -9px -9px 16px rgba(255, 255, 255, 0.8);
+      padding: 2.5rem 3rem;
+      transition: all 0.2s ease;
+    }
+
+    .neu-card:hover {
+      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
+                  -6px -6px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .neu-pressed {
+      box-shadow: inset 6px 6px 12px rgba(163, 177, 198, 0.6),
+                  inset -6px -6px 12px rgba(255, 255, 255, 0.8);
+    }
+
+    .neu-btn {
+      background: #e0e5ec;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #2d2d3f;
+      cursor: pointer;
+      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
+                  -6px -6px 12px rgba(255, 255, 255, 0.9);
+      transition: all 0.15s ease;
+      font-family: 'Inter', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .neu-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.5),
+                  -4px -4px 8px rgba(255, 255, 255, 0.9);
+    }
+
+    .neu-btn:active {
+      box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.6),
+                  inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+      transform: scale(0.98);
+    }
+
+    .neu-btn-primary {
+      background: #6c7a9e;
+      color: #fff;
+      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
+                  -6px -6px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .neu-btn-primary:hover {
+      background: #5d6b8f;
+      color: #fff;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #2d2d3f;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .logo:hover {
+      transform: scale(1.02);
+    }
+
+    .logo i {
+      color: #6c7a9e;
+      font-size: 2.2rem;
+    }
+
+    .nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: #4a4a5e;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .nav a:hover {
+      color: #2d2d3f;
+      border-bottom-color: #6c7a9e;
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-content .badge {
+      background: rgba(108, 122, 158, 0.08);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6c7a9e;
+      display: inline-block;
+      width: fit-content;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: #2d2d3f;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 em {
+      font-style: normal;
+      color: #6c7a9e;
+      background: linear-gradient(135deg, #6c7a9e, #8a9bb8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.05rem;
+      color: #4a4a5e;
+      line-height: 1.6;
+      max-width: 90%;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Hero right - neumorphic cards */
+    .hero-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.2rem;
+    }
+
+    .hero-card {
+      background: #e0e5ec;
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5),
+                  -8px -8px 16px rgba(255, 255, 255, 0.8);
+      transition: 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 10px 10px 20px rgba(163, 177, 198, 0.5),
+                  -10px -10px 20px rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-card .icon {
+      font-size: 1.8rem;
+      color: #6c7a9e;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .hero-card .number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #2d2d3f;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-card .label {
+      font-size: 0.75rem;
+      color: #6a6a7e;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-card.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(145deg, #e0e5ec, #d5dbe6);
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6),
+                  -8px -8px 16px rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-card .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .hero-card .stat-row .label-sm {
+      font-size: 0.75rem;
+      color: #6a6a7e;
+    }
+
+    /* Features / Services */
+    .features-section {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .feature-card {
+      background: #e0e5ec;
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5),
+                  -8px -8px 16px rgba(255, 255, 255, 0.8);
+      transition: 0.25s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.5),
+                  -12px -12px 24px rgba(255, 255, 255, 0.9);
+    }
+
+    .feature-card .icon-lg {
+      font-size: 2.4rem;
+      color: #6c7a9e;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-card h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2d2d3f;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #4a4a5e;
+      line-height: 1.5;
+    }
+
+    .feature-card .tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #6c7a9e;
+      background: rgba(108, 122, 158, 0.06);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+    }
+
+    /* Messages preview */
+    .messages-preview {
+      background: #e0e5ec;
+      border-radius: 28px;
+      padding: 2.5rem 3rem;
+      margin: 3rem 0;
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5),
+                  -8px -8px 16px rgba(255, 255, 255, 0.8);
+    }
+
+    .messages-preview .section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6c7a9e;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .messages-preview h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #2d2d3f;
+      margin-bottom: 1.5rem;
+    }
+
+    .messages-preview h2 i {
+      color: #6c7a9e;
+      margin-right: 10px;
+    }
+
+    .msg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .msg-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1rem 1.5rem;
+      background: #e0e5ec;
+      border-radius: 20px;
+      box-shadow: inset 3px 3px 8px rgba(163, 177, 198, 0.4),
+                  inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .msg-item:hover {
+      box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.3),
+                  inset -2px -2px 4px rgba(255, 255, 255, 0.6);
+    }
+
+    .msg-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #6c7a9e;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.4),
+                  -4px -4px 8px rgba(255, 255, 255, 0.7);
+    }
+
+    .msg-content {
+      flex: 1;
+    }
+
+    .msg-content .msg-name {
+      font-weight: 600;
+      color: #2d2d3f;
+      font-size: 0.95rem;
+    }
+
+    .msg-content .msg-text {
+      font-size: 0.85rem;
+      color: #5a5a6e;
+      opacity: 0.8;
+    }
+
+    .msg-time {
+      font-size: 0.7rem;
+      color: #6a6a7e;
+      opacity: 0.6;
+    }
+
+    /* Newsletter - Neumorphic */
+    .newsletter-section {
+      background: #e0e5ec;
+      border-radius: 28px;
+      padding: 2.5rem 3rem;
+      margin: 3rem 0 2rem;
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5),
+                  -8px -8px 16px rgba(255, 255, 255, 0.8);
+      text-align: center;
+    }
+
+    .newsletter-section .nl-icon {
+      font-size: 2.8rem;
+      color: #6c7a9e;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .newsletter-section h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #2d2d3f;
+      margin-bottom: 0.4rem;
+    }
+
+    .newsletter-section p {
+      color: #4a4a5e;
+      max-width: 500px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+    }
+
+    .newsletter-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .newsletter-box input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.9rem 1.6rem;
+      border-radius: 60px;
+      border: none;
+      background: #e0e5ec;
+      color: #2d2d3f;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      box-shadow: inset 4px 4px 10px rgba(163, 177, 198, 0.5),
+                  inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+      transition: 0.2s;
+    }
+
+    .newsletter-box input::placeholder {
+      color: #8a8a9e;
+    }
+
+    .newsletter-box input:focus {
+      box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.6),
+                  inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    .newsletter-box .btn-subscribe {
+      background: #6c7a9e;
+      color: #fff;
+      border: none;
+      padding: 0.9rem 2.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
+                  -6px -6px 12px rgba(255, 255, 255, 0.9);
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .newsletter-box .btn-subscribe:hover {
+      background: #5d6b8f;
+      transform: scale(1.02);
+    }
+
+    .newsletter-box .btn-subscribe:active {
+      box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.1),
+                  inset -4px -4px 8px rgba(255, 255, 255, 0.3);
+      transform: scale(0.98);
+    }
+
+    .newsletter-note {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: #6a6a7e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .newsletter-note i {
+      color: #6c7a9e;
+    }
+
+    /* Compose message modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #e0e5ec;
+      border-radius: 48px;
+      padding: 2.5rem 3rem;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6),
+                  -12px -12px 24px rgba(255, 255, 255, 0.9);
+      animation: modalIn 0.3s ease;
+    }
+
+    @keyframes modalIn {
+      from {
+        transform: scale(0.9) translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-content .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-content .modal-header h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #2d2d3f;
+    }
+
+    .modal-content .modal-header .close-btn {
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #6a6a7e;
+      transition: 0.2s;
+    }
+
+    .modal-content .modal-header .close-btn:hover {
+      color: #2d2d3f;
+      transform: rotate(90deg);
+    }
+
+    .modal-content .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-content .form-group label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: #4a4a5e;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-content .form-group input,
+    .modal-content .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border: none;
+      border-radius: 16px;
+      background: #e0e5ec;
+      color: #2d2d3f;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      box-shadow: inset 4px 4px 10px rgba(163, 177, 198, 0.5),
+                  inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .modal-content .form-group input:focus,
+    .modal-content .form-group textarea:focus {
+      box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.6),
+                  inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    .modal-content .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .modal-content .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 2rem 0 0.5rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(163, 177, 198, 0.2);
+      color: #4a4a5e;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: #4a4a5e;
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: #2d2d3f;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-social a {
+      color: #4a4a5e;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .footer-social a:hover {
+      color: #2d2d3f;
+      transform: translateY(-2px);
+    }
+
+    /* Toast */
+    .toast-message {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #e0e5ec;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      color: #2d2d3f;
+      font-weight: 500;
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6),
+                  -8px -8px 16px rgba(255, 255, 255, 0.9);
+      transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast-message.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-message i {
+      color: #6c7a9e;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-section {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-content h1 {
+        font-size: 2.6rem;
+      }
+      .hero-content p {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+      .neu-card {
+        padding: 1.8rem 1.5rem;
+        border-radius: 32px;
+      }
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .hero-right {
+        grid-template-columns: 1fr;
+      }
+      .features-section {
+        grid-template-columns: 1fr;
+      }
+      .messages-preview {
+        padding: 1.5rem;
+      }
+      .newsletter-section {
+        padding: 1.8rem 1.5rem;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .newsletter-box input {
+        min-width: 100%;
+      }
+      .modal-content {
+        padding: 1.8rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+      .msg-item {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo" onclick="navigateTo('home')">
+        <i class="fas fa-comment-dots"></i>
+        <span>DirectMessage</span>
+      </div>
+      <div class="nav">
+        <a href="#" onclick="navigateTo('inbox')">Inbox</a>
+        <a href="#" onclick="openCompose()">Compose</a>
+        <a href="#" onclick="navigateTo('channels')">Channels</a>
+        <a href="#" onclick="navigateTo('contacts')">Contacts</a>
+        <button class="neu-btn" onclick="navigateTo('signin')">
+          <i class="fas fa-user"></i> Sign In
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero-grid">
+      <div class="hero-content">
+        <span class="badge"><i class="fas fa-bolt" style="margin-right: 4px;"></i> Real-time messaging</span>
+        <h1>
+          Connect instantly <br /><em>with your team</em>
+        </h1>
+        <p id="heroStatus">
+          DirectMessage brings seamless communication to your fingertips. 
+          With end-to-end encryption, smart notifications, and a beautiful 
+          neumorphic interface — stay connected, stay productive.
+        </p>
+        <div class="hero-actions">
+          <button class="neu-btn neu-btn-primary" onclick="openCompose()">
+            <i class="fas fa-rocket"></i> Get Started
+          </button>
+          <button class="neu-btn" onclick="navigateTo('demo')">
+            <i class="fas fa-play-circle"></i> Live Demo
+          </button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card" onclick="navigateTo('messages')">
+          <span class="icon"><i class="fas fa-envelope"></i></span>
+          <div class="number" id="msgCount">2.4k</div>
+          <div class="label">Messages today</div>
+        </div>
+        <div class="hero-card" onclick="navigateTo('online')">
+          <span class="icon"><i class="fas fa-user-circle"></i></span>
+          <div class="number" id="onlineCount">128</div>
+          <div class="label">Online now</div>
+        </div>
+        <div class="hero-card featured" onclick="navigateTo('channels')">
+          <span class="icon"><i class="fas fa-hashtag"></i></span>
+          <div class="stat-row">
+            <span>
+              <div class="number" id="channelCount">18</div>
+              <div class="label">Active channels</div>
+            </span>
+            <span style="text-align: right;">
+              <div class="number" id="responseRate">92%</div>
+              <div class="label">Response rate</div>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features-section">
+      <div class="feature-card" onclick="navigateTo('encryption')">
+        <span class="icon-lg"><i class="fas fa-shield-alt"></i></span>
+        <h4>End-to-End Encryption</h4>
+        <p>Your conversations are private and secure with industry-standard encryption protocols.</p>
+        <span class="tag">Secure</span>
+      </div>
+      <div class="feature-card" onclick="navigateTo('notifications')">
+        <span class="icon-lg"><i class="fas fa-bell"></i></span>
+        <h4>Smart Notifications</h4>
+        <p>AI-powered priority alerts so you never miss important messages from your team.</p>
+        <span class="tag">AI-driven</span>
+      </div>
+      <div class="feature-card" onclick="navigateTo('integrations')">
+        <span class="icon-lg"><i class="fas fa-puzzle-piece"></i></span>
+        <h4>Seamless Integrations</h4>
+        <p>Connect with your favorite tools — Slack, Zoom, Google Workspace, and more.</p>
+        <span class="tag">+12 integrations</span>
+      </div>
+    </div>
+
+    <!-- Messages Preview -->
+    <div class="messages-preview">
+      <div class="section-label"><i class="fas fa-comment"></i> Recent conversations</div>
+      <h2><i class="fas fa-inbox"></i> Your inbox</h2>
+      <div class="msg-list" id="msgList">
+        <div class="msg-item" onclick="openMessage('James Davis', 'Hey! Can we schedule a quick sync for the project update?')">
+          <div class="msg-avatar">JD</div>
+          <div class="msg-content">
+            <div class="msg-name">James Davis</div>
+            <div class="msg-text">Hey! Can we schedule a quick sync for the project update?</div>
+          </div>
+          <span class="msg-time">2 min ago</span>
+        </div>
+        <div class="msg-item" onclick="openMessage('Sarah Mitchell', 'The design mockups are ready for review. Let me know your thoughts!')">
+          <div class="msg-avatar">SM</div>
+          <div class="msg-content">
+            <div class="msg-name">Sarah Mitchell</div>
+            <div class="msg-text">The design mockups are ready for review. Let me know your thoughts!</div>
+          </div>
+          <span class="msg-time">1 hour ago</span>
+        </div>
+        <div class="msg-item" onclick="openMessage('Alex Thompson', 'Team meeting at 3 PM today. Agenda is in the channel.')">
+          <div class="msg-avatar">AT</div>
+          <div class="msg-content">
+            <div class="msg-name">Alex Thompson</div>
+            <div class="msg-text">Team meeting at 3 PM today. Agenda is in the channel.</div>
+          </div>
+          <span class="msg-time">3 hours ago</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter-section">
+      <span class="nl-icon"><i class="fas fa-envelope-open-text"></i></span>
+      <h3>Stay in the loop</h3>
+      <p>Get product updates, tips, and exclusive early access to new features.</p>
+      <div class="newsletter-box">
+        <input type="email" id="emailInput" placeholder="Enter your email" />
+        <button class="btn-subscribe" onclick="handleSubscribe()">
+          <i class="fas fa-paper-plane"></i> Subscribe
+        </button>
+      </div>
+      <div class="newsletter-note">
+        <i class="fas fa-lock"></i> No spam · Unsubscribe anytime · <span id="subCount">12,000+</span> readers
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+        <span style="font-weight: 600;">DirectMessage</span>
+        <span style="opacity: 0.5; font-size: 0.8rem;">© 2026</span>
+        <span style="opacity: 0.4; font-size: 0.75rem;">v4.2 · neumorphic</span>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="navigateTo('about')">About</a>
+        <a href="#" onclick="navigateTo('privacy')">Privacy</a>
+        <a href="#" onclick="navigateTo('security')">Security</a>
+        <a href="#" onclick="navigateTo('help')">Help</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" onclick="navigateTo('social/twitter')"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" onclick="navigateTo('social/github')"><i class="fab fa-github"></i></a>
+        <a href="#" onclick="navigateTo('social/linkedin')"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" onclick="navigateTo('social/discord')"><i class="fab fa-discord"></i></a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Compose Modal -->
+  <div class="modal-overlay" id="composeModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-pen" style="color: #6c7a9e; margin-right: 8px;"></i> New Message</h3>
+        <span class="close-btn" onclick="closeCompose()">&times;</span>
+      </div>
+      <div class="form-group">
+        <label>To:</label>
+        <input type="text" id="composeTo" placeholder="Enter recipient name or email" />
+      </div>
+      <div class="form-group">
+        <label>Subject:</label>
+        <input type="text" id="composeSubject" placeholder="Message subject" />
+      </div>
+      <div class="form-group">
+        <label>Message:</label>
+        <textarea id="composeMessage" placeholder="Type your message here..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="neu-btn" onclick="closeCompose()">Cancel</button>
+        <button class="neu-btn neu-btn-primary" onclick="sendMessage()">
+          <i class="fas fa-paper-plane"></i> Send
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-message">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastText">Action completed</span>
+  </div>
+
+  <script>
+    // Real-time data
+    let msgCount = 2400;
+    let onlineCount = 128;
+    let channelCount = 18;
+    let responseRate = 92;
+    let subscriberCount = 12000;
+
+    // Navigation handler
+    function navigateTo(destination) {
+      const messages = {
+        'home': '🏠 Welcome back to DirectMessage',
+        'inbox': '📬 Opening your inbox — ' + msgCount + ' messages today',
+        'channels': '#️⃣ ' + channelCount + ' active channels — join the conversation',
+        'contacts': '👥 Your contacts — 256 connections',
+        'signin': '🔐 Sign in to your DirectMessage account',
+        'demo': '▶️ Loading live demo — see it in action',
+        'messages': '💬 ' + msgCount + ' messages today — staying connected',
+        'online': '🟢 ' + onlineCount + ' team members online now',
+        'encryption': '🔒 End-to-end encryption — your data is secure',
+        'notifications': '🔔 Smart notifications — AI-powered prioritization',
+        'integrations': '🧩 12+ integrations — connect your tools',
+        'about': '📖 About DirectMessage — secure, fast, beautiful',
+        'privacy': '🔒 Privacy Policy — your data, your control',
+        'security': '🛡️ Security — enterprise-grade protection',
+        'help': '❓ Help Center — guides and support',
+        'social/twitter': '🐦 Follow us on X for updates',
+        'social/github': '🐙 Check our GitHub — open source',
+        'social/linkedin': '💼 Connect on LinkedIn',
+        'social/discord': '💬 Join our Discord community'
+      };
+
+      const message = messages[destination] || `📍 ${destination.replace('/', ' · ')}`;
+      showToast(message);
+      console.log(`Navigation: ${destination}`);
+      
+      // Update real-time data on certain actions
+      if (destination === 'inbox' || destination === 'messages') {
+        msgCount += Math.floor(Math.random() * 10);
+        document.getElementById('msgCount').textContent = (msgCount / 1000).toFixed(1) + 'k';
+      }
+      if (destination === 'online') {
+        onlineCount += Math.floor(Math.random() * 5) - 2;
+        document.getElementById('onlineCount').textContent = onlineCount;
+      }
+      if (destination === 'channels') {
+        channelCount += Math.floor(Math.random() * 2);
+        document.getElementById('channelCount').textContent = channelCount;
+      }
+    }
+
+    // Open compose modal
+    function openCompose() {
+      document.getElementById('composeModal').classList.add('active');
+      document.getElementById('composeTo').value = '';
+      document.getElementById('composeSubject').value = '';
+      document.getElementById('composeMessage').value = '';
+      setTimeout(() => {
+        document.getElementById('composeTo').focus();
+      }, 100);
+    }
+
+    // Close compose modal
+    function closeCompose() {
+      document.getElementById('composeModal').classList.remove('active');
+    }
+
+    // Send message
+    function sendMessage() {
+      const to = document.getElementById('composeTo').value.trim();
+      const subject = document.getElementById('composeSubject').value.trim();
+      const message = document.getElementById('composeMessage').value.trim();
+      
+      if (!to) {
+        showToast('⚠️ Please enter a recipient');
+        return;
+      }
+      if (!message) {
+        showToast('⚠️ Please enter a message');
+        return;
+      }
+      
+      // Add to message list
+      const msgList = document.getElementById('msgList');
+      const initials = to.split(' ').map(word => word[0]).join('').toUpperCase().slice(0, 2);
+      const newMsg = document.createElement('div');
+      newMsg.className = 'msg-item';
+      newMsg.onclick = function() { openMessage(to, message); };
+      newMsg.innerHTML = `
+        <div class="msg-avatar">${initials || 'U'}</div>
+        <div class="msg-content">
+          <div class="msg-name">${to}</div>
+          <div class="msg-text">${message.substring(0, 60)}${message.length > 60 ? '...' : ''}</div>
+        </div>
+        <span class="msg-time">Just now</span>
+      `;
+      msgList.insertBefore(newMsg, msgList.firstChild);
+      
+      // Update count
+      msgCount += 1;
+      document.getElementById('msgCount').textContent = (msgCount / 1000).toFixed(1) + 'k';
+      
+      showToast('✅ Message sent to ' + to + '!');
+      closeCompose();
+    }
+
+    // Open message
+    function openMessage(name, text) {
+      showToast('💬 Opening conversation with ' + name + ' — "' + text.substring(0, 40) + '..."');
+    }
+
+    // Toast system
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+      toast.classList.add('show');
+      
+      if (window.toastTimeout) {
+        clearTimeout(window.toastTimeout);
+      }
+      
+      window.toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // Newsletter handler
+    function handleSubscribe() {
+      const emailInput = document.getElementById('emailInput');
+      const email = emailInput.value.trim();
+      
+      if (!email) {
+        showToast('⚠️ Please enter your email address');
+        emailInput.focus();
+        return;
+      }
+      
+      if (!email.includes('@') || !email.includes('.')) {
+        showToast('⚠️ Please enter a valid email address');
+        emailInput.focus();
+        return;
+      }
+      
+      subscriberCount += 1;
+      document.getElementById('subCount').textContent = subscriberCount.toLocaleString() + '+';
+      
+      showToast('✅ Subscribed! Check your inbox for updates 🎉');
+      emailInput.value = '';
+      emailInput.blur();
+    }
+
+    // Enter key for email
+    document.getElementById('emailInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSubscribe();
+      }
+    });
+
+    // Close modal on overlay click
+    document.getElementById('composeModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeCompose();
+      }
+    });
+
+    // Keyboard shortcut: Escape to close modal
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && document.getElementById('composeModal').classList.contains('active')) {
+        closeCompose();
+      }
+    });
+
+    // Real-time updates simulation
+    setInterval(() => {
+      // Randomly update online count
+      onlineCount += Math.floor(Math.random() * 3) - 1;
+      if (onlineCount < 50) onlineCount = 50;
+      document.getElementById('onlineCount').textContent = onlineCount;
+      
+      // Randomly update response rate
+      responseRate += (Math.random() * 2 - 1);
+      responseRate = Math.min(99, Math.max(85, responseRate));
+      document.getElementById('responseRate').textContent = Math.round(responseRate) + '%';
+      
+      // Update message count slightly
+      if (Math.random() > 0.7) {
+        msgCount += Math.floor(Math.random() * 3);
+        document.getElementById('msgCount').textContent = (msgCount / 1000).toFixed(1) + 'k';
+      }
+    }, 5000);
+
+    console.log('💬 DirectMessage · Neumorphic Design · All interactive!');
+    console.log('✨ Click any card, button, or link to explore.');
+    console.log('📝 Use the Compose button to send real messages.');
+  </script>
+</body>
+</html>
