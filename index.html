@@ -4,17 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DirectMessage · Neumorphic Design</title>
-  <!-- Favicon: neumorphic chat-bubble emblem -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23eef2f7'/%3E%3Cstop offset='100%25' stop-color='%23d5dbe6'/%3E%3C/linearGradient%3E%3ClinearGradient id='accent' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238a9bb8'/%3E%3Cstop offset='100%25' stop-color='%236c7a9e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='14.5' fill='none' stroke='rgba(255,255,255,0.7)' stroke-width='1.2'/%3E%3Cpath d='M32 16 C21 16 13 23 13 32 C13 37 16 41 20 44 L20 51 L27 47 C29 48 30.5 48 32 48 C43 48 51 41 51 32 C51 23 43 16 32 16 Z' fill='url(%23accent)'/%3E%3Ccircle cx='24' cy='32' r='2.6' fill='%23eef2f7'/%3E%3Ccircle cx='32' cy='32' r='2.6' fill='%23eef2f7'/%3E%3Ccircle cx='40' cy='32' r='2.6' fill='%23eef2f7'/%3E%3C/svg%3E" />
+
+  <!-- ✅ RELIABLE FAVICONS (external files + cache-busting) -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+  <link rel="alternate icon" type="image/png" href="./favicon.png?v=2" />
+  <link rel="shortcut icon" href="./favicon.ico?v=2" />
+  <link rel="apple-touch-icon" href="./favicon.png?v=2" />
+
   <!-- Font & Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       background: #e0e5ec;
@@ -27,1024 +28,355 @@
       justify-content: center;
     }
 
-    .container {
-      max-width: 1200px;
-      width: 100%;
-    }
+    .container { max-width: 1200px; width: 100%; }
 
-    /* Neumorphism base */
     .neu-card {
       background: #e0e5ec;
       border-radius: 48px;
-      box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6),
-                  -9px -9px 16px rgba(255, 255, 255, 0.8);
+      box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.8);
       padding: 2.5rem 3rem;
       transition: all 0.2s ease;
     }
-
     .neu-card:hover {
-      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
-                  -6px -6px 12px rgba(255, 255, 255, 0.9);
+      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5), -6px -6px 12px rgba(255, 255, 255, 0.9);
     }
-
     .neu-pressed {
-      box-shadow: inset 6px 6px 12px rgba(163, 177, 198, 0.6),
-                  inset -6px -6px 12px rgba(255, 255, 255, 0.8);
+      box-shadow: inset 6px 6px 12px rgba(163, 177, 198, 0.6), inset -6px -6px 12px rgba(255, 255, 255, 0.8);
     }
-
     .neu-btn {
-      background: #e0e5ec;
-      border: none;
-      padding: 0.8rem 2rem;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: #2d2d3f;
-      cursor: pointer;
-      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
-                  -6px -6px 12px rgba(255, 255, 255, 0.9);
-      transition: all 0.15s ease;
-      font-family: 'Inter', sans-serif;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
+      background: #e0e5ec; border: none; padding: 0.8rem 2rem; border-radius: 60px;
+      font-weight: 600; font-size: 0.95rem; color: #2d2d3f; cursor: pointer;
+      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5), -6px -6px 12px rgba(255, 255, 255, 0.9);
+      transition: all 0.15s ease; font-family: 'Inter', sans-serif;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
     }
-
     .neu-btn:hover {
       transform: scale(1.02);
-      box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.5),
-                  -4px -4px 8px rgba(255, 255, 255, 0.9);
+      box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.5), -4px -4px 8px rgba(255, 255, 255, 0.9);
     }
-
     .neu-btn:active {
-      box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.6),
-                  inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+      box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.6), inset -4px -4px 8px rgba(255, 255, 255, 0.8);
       transform: scale(0.98);
     }
-
     .neu-btn-primary {
-      background: #6c7a9e;
-      color: #fff;
-      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
-                  -6px -6px 12px rgba(255, 255, 255, 0.9);
+      background: #6c7a9e; color: #fff;
+      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5), -6px -6px 12px rgba(255, 255, 255, 0.9);
     }
+    .neu-btn-primary:hover { background: #5d6b8f; color: #fff; }
 
-    .neu-btn-primary:hover {
-      background: #5d6b8f;
-      color: #fff;
-    }
-
-    /* Header */
     .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-bottom: 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem;
     }
-
     .logo {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #2d2d3f;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      cursor: pointer;
-      transition: 0.2s;
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; color: #2d2d3f;
+      display: flex; align-items: center; gap: 0.6rem; cursor: pointer; transition: 0.2s;
     }
+    .logo:hover { transform: scale(1.02); }
+    .logo i { color: #6c7a9e; font-size: 2.2rem; }
 
-    .logo:hover {
-      transform: scale(1.02);
-    }
-
-    .logo i {
-      color: #6c7a9e;
-      font-size: 2.2rem;
-    }
-
-    .nav {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
+    .nav { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
     .nav a {
-      color: #4a4a5e;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      padding: 0.3rem 0;
-      border-bottom: 2px solid transparent;
-      transition: 0.2s;
-      cursor: pointer;
+      color: #4a4a5e; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      padding: 0.3rem 0; border-bottom: 2px solid transparent; transition: 0.2s; cursor: pointer;
     }
+    .nav a:hover { color: #2d2d3f; border-bottom-color: #6c7a9e; }
 
-    .nav a:hover {
-      color: #2d2d3f;
-      border-bottom-color: #6c7a9e;
-    }
-
-    /* Hero */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; margin-bottom: 3.5rem; }
+    .hero-content { display: flex; flex-direction: column; justify-content: center; }
     .hero-content .badge {
-      background: rgba(108, 122, 158, 0.08);
-      padding: 0.2rem 1rem;
-      border-radius: 40px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #6c7a9e;
-      display: inline-block;
-      width: fit-content;
-      margin-bottom: 1rem;
+      background: rgba(108, 122, 158, 0.08); padding: 0.2rem 1rem; border-radius: 40px;
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+      color: #6c7a9e; display: inline-block; width: fit-content; margin-bottom: 1rem;
     }
-
     .hero-content h1 {
-      font-size: 3.2rem;
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-      color: #2d2d3f;
-      margin-bottom: 1rem;
+      font-size: 3.2rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.04em;
+      color: #2d2d3f; margin-bottom: 1rem;
     }
-
     .hero-content h1 em {
-      font-style: normal;
-      color: #6c7a9e;
+      font-style: normal; color: #6c7a9e;
       background: linear-gradient(135deg, #6c7a9e, #8a9bb8);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
+    .hero-content p { font-size: 1.05rem; color: #4a4a5e; line-height: 1.6; max-width: 90%; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-    .hero-content p {
-      font-size: 1.05rem;
-      color: #4a4a5e;
-      line-height: 1.6;
-      max-width: 90%;
-      margin-bottom: 2rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    /* Hero right - neumorphic cards */
-    .hero-right {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-      gap: 1.2rem;
-    }
-
+    .hero-right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 1.2rem; }
     .hero-card {
-      background: #e0e5ec;
-      border-radius: 28px;
-      padding: 1.8rem 1.5rem;
-      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5),
-                  -8px -8px 16px rgba(255, 255, 255, 0.8);
-      transition: 0.2s;
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
+      background: #e0e5ec; border-radius: 28px; padding: 1.8rem 1.5rem;
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5), -8px -8px 16px rgba(255, 255, 255, 0.8);
+      transition: 0.2s; cursor: pointer; text-decoration: none; color: inherit;
     }
-
     .hero-card:hover {
       transform: translateY(-4px);
-      box-shadow: 10px 10px 20px rgba(163, 177, 198, 0.5),
-                  -10px -10px 20px rgba(255, 255, 255, 0.9);
+      box-shadow: 10px 10px 20px rgba(163, 177, 198, 0.5), -10px -10px 20px rgba(255, 255, 255, 0.9);
     }
-
-    .hero-card .icon {
-      font-size: 1.8rem;
-      color: #6c7a9e;
-      margin-bottom: 0.6rem;
-      display: block;
-    }
-
-    .hero-card .number {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: #2d2d3f;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-card .label {
-      font-size: 0.75rem;
-      color: #6a6a7e;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
+    .hero-card .icon { font-size: 1.8rem; color: #6c7a9e; margin-bottom: 0.6rem; display: block; }
+    .hero-card .number { font-size: 1.8rem; font-weight: 700; color: #2d2d3f; letter-spacing: -0.02em; }
+    .hero-card .label { font-size: 0.75rem; color: #6a6a7e; text-transform: uppercase; letter-spacing: 0.03em; }
     .hero-card.featured {
-      grid-column: 1 / -1;
-      background: linear-gradient(145deg, #e0e5ec, #d5dbe6);
-      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6),
-                  -8px -8px 16px rgba(255, 255, 255, 0.9);
+      grid-column: 1 / -1; background: linear-gradient(145deg, #e0e5ec, #d5dbe6);
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), -8px -8px 16px rgba(255, 255, 255, 0.9);
     }
+    .hero-card .stat-row { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
 
-    .hero-card .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 0.5rem;
-    }
-
-    .hero-card .stat-row .label-sm {
-      font-size: 0.75rem;
-      color: #6a6a7e;
-    }
-
-    /* Features / Services */
-    .features-section {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin: 3rem 0;
-    }
-
+    .features-section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 3rem 0; }
     .feature-card {
-      background: #e0e5ec;
-      border-radius: 28px;
-      padding: 2rem 1.8rem;
-      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5),
-                  -8px -8px 16px rgba(255, 255, 255, 0.8);
-      transition: 0.25s;
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
+      background: #e0e5ec; border-radius: 28px; padding: 2rem 1.8rem;
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5), -8px -8px 16px rgba(255, 255, 255, 0.8);
+      transition: 0.25s; cursor: pointer; text-decoration: none; color: inherit;
     }
-
     .feature-card:hover {
       transform: translateY(-6px);
-      box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.5),
-                  -12px -12px 24px rgba(255, 255, 255, 0.9);
+      box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.5), -12px -12px 24px rgba(255, 255, 255, 0.9);
     }
-
-    .feature-card .icon-lg {
-      font-size: 2.4rem;
-      color: #6c7a9e;
-      margin-bottom: 1rem;
-      display: block;
-    }
-
-    .feature-card h4 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: #2d2d3f;
-      margin-bottom: 0.4rem;
-    }
-
-    .feature-card p {
-      font-size: 0.9rem;
-      color: #4a4a5e;
-      line-height: 1.5;
-    }
-
+    .feature-card .icon-lg { font-size: 2.4rem; color: #6c7a9e; margin-bottom: 1rem; display: block; }
+    .feature-card h4 { font-size: 1.2rem; font-weight: 600; color: #2d2d3f; margin-bottom: 0.4rem; }
+    .feature-card p { font-size: 0.9rem; color: #4a4a5e; line-height: 1.5; }
     .feature-card .tag {
-      display: inline-block;
-      margin-top: 1rem;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #6c7a9e;
-      background: rgba(108, 122, 158, 0.06);
-      padding: 0.2rem 1rem;
-      border-radius: 40px;
+      display: inline-block; margin-top: 1rem; font-size: 0.7rem; font-weight: 600;
+      color: #6c7a9e; background: rgba(108, 122, 158, 0.06); padding: 0.2rem 1rem; border-radius: 40px;
     }
 
-    /* Messages preview */
     .messages-preview {
-      background: #e0e5ec;
-      border-radius: 28px;
-      padding: 2.5rem 3rem;
-      margin: 3rem 0;
-      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5),
-                  -8px -8px 16px rgba(255, 255, 255, 0.8);
+      background: #e0e5ec; border-radius: 28px; padding: 2.5rem 3rem; margin: 3rem 0;
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5), -8px -8px 16px rgba(255, 255, 255, 0.8);
     }
-
     .messages-preview .section-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #6c7a9e;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #6c7a9e; font-weight: 600; margin-bottom: 0.5rem;
     }
-
     .messages-preview h2 {
-      font-size: 1.8rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      color: #2d2d3f;
-      margin-bottom: 1.5rem;
+      font-size: 1.8rem; font-weight: 600; letter-spacing: -0.03em; color: #2d2d3f; margin-bottom: 1.5rem;
     }
-
-    .messages-preview h2 i {
-      color: #6c7a9e;
-      margin-right: 10px;
-    }
-
-    .msg-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
+    .messages-preview h2 i { color: #6c7a9e; margin-right: 10px; }
+    .msg-list { display: flex; flex-direction: column; gap: 1rem; }
     .msg-item {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-      padding: 1rem 1.5rem;
-      background: #e0e5ec;
+      display: flex; align-items: center; gap: 1.2rem; padding: 1rem 1.5rem; background: #e0e5ec;
       border-radius: 20px;
-      box-shadow: inset 3px 3px 8px rgba(163, 177, 198, 0.4),
-                  inset -3px -3px 8px rgba(255, 255, 255, 0.7);
-      transition: 0.2s;
-      cursor: pointer;
+      box-shadow: inset 3px 3px 8px rgba(163, 177, 198, 0.4), inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+      transition: 0.2s; cursor: pointer;
     }
-
     .msg-item:hover {
-      box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.3),
-                  inset -2px -2px 4px rgba(255, 255, 255, 0.6);
+      box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.3), inset -2px -2px 4px rgba(255, 255, 255, 0.6);
     }
-
     .msg-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #6c7a9e;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 600;
-      font-size: 1.1rem;
+      width: 48px; height: 48px; border-radius: 50%; background: #6c7a9e; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1.1rem;
       flex-shrink: 0;
-      box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.4),
-                  -4px -4px 8px rgba(255, 255, 255, 0.7);
+      box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.4), -4px -4px 8px rgba(255, 255, 255, 0.7);
     }
+    .msg-content { flex: 1; }
+    .msg-content .msg-name { font-weight: 600; color: #2d2d3f; font-size: 0.95rem; }
+    .msg-content .msg-text { font-size: 0.85rem; color: #5a5a6e; opacity: 0.8; }
+    .msg-time { font-size: 0.7rem; color: #6a6a7e; opacity: 0.6; }
 
-    .msg-content {
-      flex: 1;
-    }
-
-    .msg-content .msg-name {
-      font-weight: 600;
-      color: #2d2d3f;
-      font-size: 0.95rem;
-    }
-
-    .msg-content .msg-text {
-      font-size: 0.85rem;
-      color: #5a5a6e;
-      opacity: 0.8;
-    }
-
-    .msg-time {
-      font-size: 0.7rem;
-      color: #6a6a7e;
-      opacity: 0.6;
-    }
-
-    /* Newsletter - Neumorphic */
     .newsletter-section {
-      background: #e0e5ec;
-      border-radius: 28px;
-      padding: 2.5rem 3rem;
-      margin: 3rem 0 2rem;
-      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5),
-                  -8px -8px 16px rgba(255, 255, 255, 0.8);
+      background: #e0e5ec; border-radius: 28px; padding: 2.5rem 3rem; margin: 3rem 0 2rem;
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5), -8px -8px 16px rgba(255, 255, 255, 0.8);
       text-align: center;
     }
+    .newsletter-section .nl-icon { font-size: 2.8rem; color: #6c7a9e; margin-bottom: 0.8rem; display: block; }
+    .newsletter-section h3 { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.03em; color: #2d2d3f; margin-bottom: 0.4rem; }
+    .newsletter-section p { color: #4a4a5e; max-width: 500px; margin: 0 auto 1.5rem; line-height: 1.6; }
 
-    .newsletter-section .nl-icon {
-      font-size: 2.8rem;
-      color: #6c7a9e;
-      margin-bottom: 0.8rem;
-      display: block;
-    }
-
-    .newsletter-section h3 {
-      font-size: 1.8rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      color: #2d2d3f;
-      margin-bottom: 0.4rem;
-    }
-
-    .newsletter-section p {
-      color: #4a4a5e;
-      max-width: 500px;
-      margin: 0 auto 1.5rem;
-      line-height: 1.6;
-    }
-
-    .newsletter-box {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.8rem;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
+    .newsletter-box { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; max-width: 540px; margin: 0 auto; }
     .newsletter-box input {
-      flex: 1;
-      min-width: 220px;
-      padding: 0.9rem 1.6rem;
-      border-radius: 60px;
-      border: none;
-      background: #e0e5ec;
-      color: #2d2d3f;
-      font-size: 0.95rem;
-      font-family: 'Inter', sans-serif;
-      outline: none;
-      box-shadow: inset 4px 4px 10px rgba(163, 177, 198, 0.5),
-                  inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+      flex: 1; min-width: 220px; padding: 0.9rem 1.6rem; border-radius: 60px; border: none;
+      background: #e0e5ec; color: #2d2d3f; font-size: 0.95rem; font-family: 'Inter', sans-serif; outline: none;
+      box-shadow: inset 4px 4px 10px rgba(163, 177, 198, 0.5), inset -4px -4px 10px rgba(255, 255, 255, 0.8);
       transition: 0.2s;
     }
-
-    .newsletter-box input::placeholder {
-      color: #8a8a9e;
-    }
-
+    .newsletter-box input::placeholder { color: #8a8a9e; }
     .newsletter-box input:focus {
-      box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.6),
-                  inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+      box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.6), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
     }
 
-    .newsletter-box .btn-subscribe {
-      background: #6c7a9e;
-      color: #fff;
-      border: none;
-      padding: 0.9rem 2.4rem;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
-                  -6px -6px 12px rgba(255, 255, 255, 0.9);
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .btn-subscribe {
+      background: #6c7a9e; color: #fff; border: none; padding: 0.9rem 2.4rem; border-radius: 60px;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer; font-family: 'Inter', sans-serif;
+      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5), -6px -6px 12px rgba(255, 255, 255, 0.9);
+      transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
     }
-
-    .newsletter-box .btn-subscribe:hover {
-      background: #5d6b8f;
-      transform: scale(1.02);
-    }
-
-    .newsletter-box .btn-subscribe:active {
-      box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.1),
-                  inset -4px -4px 8px rgba(255, 255, 255, 0.3);
+    .btn-subscribe:hover { background: #5d6b8f; transform: scale(1.02); }
+    .btn-subscribe:active {
+      box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.1), inset -4px -4px 8px rgba(255, 255, 255, 0.3);
       transform: scale(0.98);
     }
 
     .newsletter-note {
-      margin-top: 1rem;
-      font-size: 0.8rem;
-      color: #6a6a7e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      margin-top: 1rem; font-size: 0.8rem; color: #6a6a7e;
+      display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
     }
-
-    .newsletter-note i {
-      color: #6c7a9e;
+    .newsletter-note i { color: #6c7a9e; }
+    .link-btn {
+      background: none; border: none; padding: 0; font: inherit; color: #5d6b8f;
+      font-weight: 500; cursor: pointer; text-decoration: none;
     }
+    .link-btn:hover { text-decoration: underline; }
 
-    /* Compose message modal */
     .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(8px);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(8px); z-index: 1000;
+      align-items: center; justify-content: center; padding: 2rem;
     }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
+    .modal-overlay.active { display: flex; }
     .modal-content {
-      background: #e0e5ec;
-      border-radius: 48px;
-      padding: 2.5rem 3rem;
-      max-width: 540px;
-      width: 100%;
-      box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6),
-                  -12px -12px 24px rgba(255, 255, 255, 0.9);
+      background: #e0e5ec; border-radius: 48px; padding: 2.5rem 3rem; max-width: 540px; width: 100%;
+      box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6), -12px -12px 24px rgba(255, 255, 255, 0.9);
       animation: modalIn 0.3s ease;
     }
-
-    @keyframes modalIn {
-      from {
-        transform: scale(0.9) translateY(20px);
-        opacity: 0;
-      }
-      to {
-        transform: scale(1) translateY(0);
-        opacity: 1;
-      }
-    }
-
-    .modal-content .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-    }
-
-    .modal-content .modal-header h3 {
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: #2d2d3f;
-    }
-
-    .modal-content .modal-header .close-btn {
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: #6a6a7e;
-      transition: 0.2s;
-    }
-
-    .modal-content .modal-header .close-btn:hover {
-      color: #2d2d3f;
-      transform: rotate(90deg);
-    }
-
-    .modal-content .form-group {
-      margin-bottom: 1.2rem;
-    }
-
-    .modal-content .form-group label {
-      display: block;
-      font-weight: 500;
-      font-size: 0.85rem;
-      color: #4a4a5e;
-      margin-bottom: 0.3rem;
-    }
-
+    @keyframes modalIn { from { transform: scale(0.9) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+    .modal-content .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .modal-content .modal-header h3 { font-size: 1.4rem; font-weight: 600; color: #2d2d3f; }
+    .modal-content .modal-header .close-btn { font-size: 1.5rem; cursor: pointer; color: #6a6a7e; transition: 0.2s; }
+    .modal-content .modal-header .close-btn:hover { color: #2d2d3f; transform: rotate(90deg); }
+    .modal-content .form-group { margin-bottom: 1.2rem; }
+    .modal-content .form-group label { display: block; font-weight: 500; font-size: 0.85rem; color: #4a4a5e; margin-bottom: 0.3rem; }
     .modal-content .form-group input,
     .modal-content .form-group textarea {
-      width: 100%;
-      padding: 0.8rem 1.2rem;
-      border: none;
-      border-radius: 16px;
-      background: #e0e5ec;
-      color: #2d2d3f;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      box-shadow: inset 4px 4px 10px rgba(163, 177, 198, 0.5),
-                  inset -4px -4px 10px rgba(255, 255, 255, 0.8);
-      outline: none;
-      transition: 0.2s;
+      width: 100%; padding: 0.8rem 1.2rem; border: none; border-radius: 16px; background: #e0e5ec;
+      color: #2d2d3f; font-family: 'Inter', sans-serif; font-size: 0.95rem;
+      box-shadow: inset 4px 4px 10px rgba(163, 177, 198, 0.5), inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+      outline: none; transition: 0.2s;
     }
-
     .modal-content .form-group input:focus,
     .modal-content .form-group textarea:focus {
-      box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.6),
-                  inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+      box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.6), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
     }
+    .modal-content .form-group textarea { resize: vertical; min-height: 100px; }
+    .modal-content .form-actions { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem; }
 
-    .modal-content .form-group textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-
-    .modal-content .form-actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: flex-end;
-      margin-top: 1.5rem;
-    }
-
-    /* Footer */
     .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 2rem;
-      padding: 2rem 0 0.5rem;
-      margin-top: 2rem;
-      border-top: 1px solid rgba(163, 177, 198, 0.2);
-      color: #4a4a5e;
-      font-size: 0.9rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;
+      padding: 2rem 0 0.5rem; margin-top: 2rem; border-top: 1px solid rgba(163, 177, 198, 0.2);
+      color: #4a4a5e; font-size: 0.9rem;
     }
-
-    .footer-links {
-      display: flex;
-      gap: 2rem;
+    .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; align-items: center; }
+    .footer-links a, .footer-links button {
+      color: #4a4a5e; text-decoration: none; transition: 0.2s; cursor: pointer;
+      background: none; border: none; font: inherit; padding: 0;
     }
+    .footer-links a:hover, .footer-links button:hover { color: #2d2d3f; }
+    .footer-social { display: flex; gap: 1.5rem; }
+    .footer-social a { color: #4a4a5e; text-decoration: none; font-size: 1.1rem; transition: 0.2s; cursor: pointer; }
+    .footer-social a:hover { color: #2d2d3f; transform: translateY(-2px); }
 
-    .footer-links a {
-      color: #4a4a5e;
-      text-decoration: none;
-      transition: 0.2s;
-      cursor: pointer;
-    }
-
-    .footer-links a:hover {
-      color: #2d2d3f;
-    }
-
-    .footer-social {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .footer-social a {
-      color: #4a4a5e;
-      text-decoration: none;
-      font-size: 1.1rem;
-      transition: 0.2s;
-      cursor: pointer;
-    }
-
-    .footer-social a:hover {
-      color: #2d2d3f;
-      transform: translateY(-2px);
-    }
-
-    /* Toast */
     .toast-message {
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #e0e5ec;
-      border: none;
-      padding: 0.9rem 2rem;
-      border-radius: 60px;
-      color: #2d2d3f;
-      font-weight: 500;
-      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6),
-                  -8px -8px 16px rgba(255, 255, 255, 0.9);
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: #e0e5ec; border: none; padding: 0.9rem 2rem; border-radius: 60px;
+      color: #2d2d3f; font-weight: 500;
+      box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), -8px -8px 16px rgba(255, 255, 255, 0.9);
       transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 999;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      opacity: 0; pointer-events: none; z-index: 999; font-size: 0.9rem;
+      display: flex; align-items: center; gap: 10px;
     }
+    .toast-message.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-message i { color: #6c7a9e; }
 
-    .toast-message.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .toast-message i {
-      color: #6c7a9e;
-    }
-
-    /* ===== NEWSLETTER POPUP MODALS (neumorphic) ===== */
+    /* NEUMORPHIC NEWSLETTER POPUPS */
     .nl-modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(45, 45, 63, 0.28);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      display: none; position: fixed; inset: 0; background: rgba(45, 45, 63, 0.28);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 2000;
+      align-items: center; justify-content: center; padding: 1.5rem;
     }
-
-    .nl-modal-overlay.active {
-      display: flex;
-    }
-
+    .nl-modal-overlay.active { display: flex; }
     .nl-modal-card {
-      background: #e0e5ec;
-      border-radius: 44px;
-      padding: 2.4rem 2.2rem;
-      width: 100%;
-      max-width: 460px;
-      box-shadow: 14px 14px 28px rgba(163, 177, 198, 0.65),
-                  -14px -14px 28px rgba(255, 255, 255, 0.95);
-      position: relative;
-      animation: nlModalIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: #e0e5ec; border-radius: 44px; padding: 2.4rem 2.2rem; width: 100%; max-width: 460px;
+      box-shadow: 14px 14px 28px rgba(163, 177, 198, 0.65), -14px -14px 28px rgba(255, 255, 255, 0.95);
+      position: relative; animation: nlModalIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-
-    @keyframes nlModalIn {
-      from { transform: scale(0.9) translateY(24px); opacity: 0; }
-      to   { transform: scale(1) translateY(0); opacity: 1; }
-    }
-
+    @keyframes nlModalIn { from { transform: scale(0.9) translateY(24px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
     .nl-modal-close {
-      position: absolute;
-      top: 1.1rem;
-      right: 1.1rem;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: #e0e5ec;
-      color: #6a6a7e;
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.5),
-                  -4px -4px 8px rgba(255, 255, 255, 0.9);
+      position: absolute; top: 1.1rem; right: 1.1rem; width: 38px; height: 38px; border-radius: 50%;
+      border: none; background: #e0e5ec; color: #6a6a7e; font-size: 1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.5), -4px -4px 8px rgba(255, 255, 255, 0.9);
       transition: 0.2s;
     }
-
-    .nl-modal-close:hover {
-      color: #2d2d3f;
-      transform: rotate(90deg);
-    }
-
+    .nl-modal-close:hover { color: #2d2d3f; transform: rotate(90deg); }
     .nl-modal-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      margin-bottom: 1.1rem;
-      background: #e0e5ec;
+      width: 64px; height: 64px; border-radius: 22px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.6rem; margin-bottom: 1.1rem; background: #e0e5ec;
       color: #6c7a9e;
-      box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.5),
-                  inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+      box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.85);
     }
-
     .nl-modal-icon.danger {
       color: #b05a6a;
-      box-shadow: inset 4px 4px 8px rgba(176, 90, 106, 0.18),
-                  inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+      box-shadow: inset 4px 4px 8px rgba(176, 90, 106, 0.18), inset -4px -4px 8px rgba(255, 255, 255, 0.85);
     }
-
-    .nl-modal-card h2 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: #2d2d3f;
-      margin-bottom: 0.45rem;
-    }
-
-    .nl-modal-card p.nl-modal-desc {
-      font-size: 0.92rem;
-      color: #4a4a5e;
-      line-height: 1.55;
-      margin-bottom: 1.3rem;
-    }
-
-    .nl-modal-field {
-      margin-bottom: 1rem;
-    }
-
-    .nl-modal-field label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #4a4a5e;
-      margin-bottom: 0.4rem;
-    }
-
+    .nl-modal-card h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: #2d2d3f; margin-bottom: 0.45rem; }
+    .nl-modal-card p.nl-modal-desc { font-size: 0.92rem; color: #4a4a5e; line-height: 1.55; margin-bottom: 1.3rem; }
+    .nl-modal-field { margin-bottom: 1rem; }
+    .nl-modal-field label { display: block; font-size: 0.8rem; font-weight: 500; color: #4a4a5e; margin-bottom: 0.4rem; }
     .nl-modal-field input {
-      width: 100%;
-      padding: 0.85rem 1.2rem;
-      border: none;
-      border-radius: 18px;
-      background: #e0e5ec;
-      color: #2d2d3f;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      outline: none;
-      box-shadow: inset 4px 4px 10px rgba(163, 177, 198, 0.5),
-                  inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+      width: 100%; padding: 0.85rem 1.2rem; border: none; border-radius: 18px; background: #e0e5ec;
+      color: #2d2d3f; font-family: 'Inter', sans-serif; font-size: 0.95rem; outline: none;
+      box-shadow: inset 4px 4px 10px rgba(163, 177, 198, 0.5), inset -4px -4px 10px rgba(255, 255, 255, 0.8);
       transition: 0.2s;
     }
-
-    .nl-modal-field input::placeholder {
-      color: #8a8a9e;
-    }
-
+    .nl-modal-field input::placeholder { color: #8a8a9e; }
     .nl-modal-field input:focus {
-      box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.6),
-                  inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+      box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.6), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
     }
-
-    .nl-modal-actions {
-      display: flex;
-      gap: 0.9rem;
-      margin-top: 1.4rem;
-      flex-wrap: wrap;
-    }
-
+    .nl-modal-actions { display: flex; gap: 0.9rem; margin-top: 1.4rem; flex-wrap: wrap; }
     .nl-modal-btn {
-      flex: 1;
-      min-width: 130px;
-      padding: 0.85rem 1.4rem;
-      border: none;
-      border-radius: 60px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: 0.15s ease;
-      background: #e0e5ec;
-      color: #2d2d3f;
-      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
-                  -6px -6px 12px rgba(255, 255, 255, 0.9);
+      flex: 1; min-width: 130px; padding: 0.85rem 1.4rem; border: none; border-radius: 60px;
+      font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.92rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: 0.15s ease; background: #e0e5ec; color: #2d2d3f;
+      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5), -6px -6px 12px rgba(255, 255, 255, 0.9);
+      text-decoration: none;
     }
-
-    .nl-modal-btn:hover {
-      transform: scale(1.02);
-    }
-
+    .nl-modal-btn:hover { transform: scale(1.02); }
     .nl-modal-btn:active {
-      box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.6),
-                  inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+      box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.6), inset -4px -4px 8px rgba(255, 255, 255, 0.8);
       transform: scale(0.98);
     }
-
-    .nl-modal-btn.primary {
-      background: #6c7a9e;
-      color: #fff;
-    }
-
-    .nl-modal-btn.primary:hover {
-      background: #5d6b8f;
-    }
-
-    .nl-modal-btn.danger {
-      background: #b05a6a;
-      color: #fff;
-    }
-
-    .nl-modal-btn.danger:hover {
-      background: #9a4a5a;
-    }
-
-    .nl-modal-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-
-    .nl-modal-footnote {
-      margin-top: 0.9rem;
-      text-align: center;
-      font-size: 0.76rem;
-      color: #6a6a7e;
-    }
-
-    .nl-modal-footnote a {
-      color: #6c7a9e;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .nl-modal-footnote a:hover {
-      text-decoration: underline;
-    }
-
-    .nl-modal-success {
-      text-align: center;
-    }
-
+    .nl-modal-btn.primary { background: #6c7a9e; color: #fff; }
+    .nl-modal-btn.primary:hover { background: #5d6b8f; }
+    .nl-modal-btn.danger { background: #b05a6a; color: #fff; }
+    .nl-modal-btn.danger:hover { background: #9a4a5a; }
+    .nl-modal-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+    .nl-modal-footnote { margin-top: 0.9rem; text-align: center; font-size: 0.76rem; color: #6a6a7e; }
+    .nl-modal-success { text-align: center; }
     .nl-modal-success .nl-modal-icon {
-      margin: 0 auto 1.1rem;
-      border-radius: 50%;
-      width: 68px;
-      height: 68px;
-      color: #4e8a6a;
-      box-shadow: inset 4px 4px 8px rgba(78, 138, 106, 0.18),
-                  inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+      margin: 0 auto 1.1rem; border-radius: 50%; width: 68px; height: 68px; color: #4e8a6a;
+      box-shadow: inset 4px 4px 8px rgba(78, 138, 106, 0.18), inset -4px -4px 8px rgba(255, 255, 255, 0.85);
     }
+    .nl-modal-success p { color: #4a4a5e; font-size: 0.92rem; line-height: 1.55; margin-bottom: 1.1rem; }
 
-    .nl-modal-success p {
-      color: #4a4a5e;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      margin-bottom: 1.1rem;
-    }
-
-    /* Responsive */
     @media (max-width: 1024px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .features-section {
-        grid-template-columns: 1fr 1fr;
-      }
-      .hero-content h1 {
-        font-size: 2.6rem;
-      }
-      .hero-content p {
-        max-width: 100%;
-      }
+      .hero-grid { grid-template-columns: 1fr; }
+      .features-section { grid-template-columns: 1fr 1fr; }
+      .hero-content h1 { font-size: 2.6rem; }
+      .hero-content p { max-width: 100%; }
     }
-
     @media (max-width: 768px) {
-      body {
-        padding: 1rem;
-      }
-      .neu-card {
-        padding: 1.8rem 1.5rem;
-        border-radius: 32px;
-      }
-      .header {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
-      }
-      .nav {
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-      .hero-right {
-        grid-template-columns: 1fr;
-      }
-      .features-section {
-        grid-template-columns: 1fr;
-      }
-      .messages-preview {
-        padding: 1.5rem;
-      }
-      .newsletter-section {
-        padding: 1.8rem 1.5rem;
-      }
-      .hero-content h1 {
-        font-size: 2.2rem;
-      }
-      .footer {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .newsletter-box input {
-        min-width: 100%;
-      }
-      .modal-content {
-        padding: 1.8rem 1.5rem;
-      }
+      body { padding: 1rem; }
+      .neu-card { padding: 1.8rem 1.5rem; border-radius: 32px; }
+      .header { flex-direction: column; align-items: stretch; gap: 1rem; }
+      .nav { flex-wrap: wrap; gap: 1rem; }
+      .hero-right { grid-template-columns: 1fr; }
+      .features-section { grid-template-columns: 1fr; }
+      .messages-preview { padding: 1.5rem; }
+      .newsletter-section { padding: 1.8rem 1.5rem; }
+      .hero-content h1 { font-size: 2.2rem; }
+      .footer { flex-direction: column; align-items: flex-start; }
+      .newsletter-box input { min-width: 100%; }
+      .modal-content { padding: 1.8rem 1.5rem; }
     }
-
     @media (max-width: 480px) {
-      .hero-content h1 {
-        font-size: 1.8rem;
-      }
-      .msg-item {
-        flex-wrap: wrap;
-        gap: 0.8rem;
-      }
-      .nl-modal-card {
-        padding: 1.8rem 1.4rem;
-        border-radius: 34px;
-      }
-      .nl-modal-actions {
-        flex-direction: column;
-      }
+      .hero-content h1 { font-size: 1.8rem; }
+      .msg-item { flex-wrap: wrap; gap: 0.8rem; }
+      .nl-modal-card { padding: 1.8rem 1.4rem; border-radius: 34px; }
+      .nl-modal-actions { flex-direction: column; }
     }
   </style>
 </head>
 <body>
   <div class="container">
 
-    <!-- Header -->
     <header class="header">
       <div class="logo" onclick="navigateTo('home')">
         <i class="fas fa-comment-dots"></i>
@@ -1061,16 +393,13 @@
       </div>
     </header>
 
-    <!-- Hero -->
     <div class="hero-grid">
       <div class="hero-content">
         <span class="badge"><i class="fas fa-bolt" style="margin-right: 4px;"></i> Real-time messaging</span>
-        <h1>
-          Connect instantly <br /><em>with your team</em>
-        </h1>
+        <h1>Connect instantly <br /><em>with your team</em></h1>
         <p id="heroStatus">
-          DirectMessage brings seamless communication to your fingertips. 
-          With end-to-end encryption, smart notifications, and a beautiful 
+          DirectMessage brings seamless communication to your fingertips.
+          With end-to-end encryption, smart notifications, and a beautiful
           neumorphic interface — stay connected, stay productive.
         </p>
         <div class="hero-actions">
@@ -1109,7 +438,6 @@
       </div>
     </div>
 
-    <!-- Features -->
     <div class="features-section">
       <div class="feature-card" onclick="navigateTo('encryption')">
         <span class="icon-lg"><i class="fas fa-shield-alt"></i></span>
@@ -1131,7 +459,6 @@
       </div>
     </div>
 
-    <!-- Messages Preview -->
     <div class="messages-preview">
       <div class="section-label"><i class="fas fa-comment"></i> Recent conversations</div>
       <h2><i class="fas fa-inbox"></i> Your inbox</h2>
@@ -1163,23 +490,24 @@
       </div>
     </div>
 
-    <!-- Newsletter -->
     <div class="newsletter-section">
       <span class="nl-icon"><i class="fas fa-envelope-open-text"></i></span>
       <h3>Stay in the loop</h3>
       <p>Get product updates, tips, and exclusive early access to new features.</p>
       <div class="newsletter-box">
         <input type="email" id="emailInput" placeholder="Enter your email" />
-        <button class="btn-subscribe" onclick="openSubscribeModal()">
+        <!-- ✅ Button opens popup (no 404) -->
+        <button type="button" class="btn-subscribe" onclick="openSubscribeModal()">
           <i class="fas fa-paper-plane"></i> Subscribe
         </button>
       </div>
       <div class="newsletter-note">
-        <i class="fas fa-lock"></i> No spam · Unsubscribe anytime · <span id="subCount">12,000+</span> readers
+        <i class="fas fa-lock"></i> No spam · Unsubscribe anytime ·
+        <span id="subCount">12,000+</span> readers ·
+        <button type="button" class="link-btn" onclick="openUnsubscribeModal()">Unsubscribe</button>
       </div>
     </div>
 
-    <!-- Footer -->
     <footer class="footer">
       <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
         <span style="font-weight: 600;">DirectMessage</span>
@@ -1191,7 +519,8 @@
         <a href="#" onclick="navigateTo('privacy')">Privacy</a>
         <a href="#" onclick="navigateTo('security')">Security</a>
         <a href="#" onclick="navigateTo('help')">Help</a>
-        <a href="#" onclick="openUnsubscribeModal(event)">Unsubscribe</a>
+        <!-- ✅ Button prevents 404 on /unsubscribe -->
+        <button type="button" onclick="openUnsubscribeModal()">Unsubscribe</button>
       </div>
       <div class="footer-social">
         <a href="#" onclick="navigateTo('social/twitter')"><i class="fab fa-x-twitter"></i></a>
@@ -1231,7 +560,7 @@
     </div>
   </div>
 
-  <!-- ===== SUBSCRIBE POPUP ===== -->
+  <!-- SUBSCRIBE POPUP -->
   <div class="nl-modal-overlay" id="nlSubscribeModal" role="dialog" aria-modal="true" aria-labelledby="nlSubTitle">
     <div class="nl-modal-card">
       <button class="nl-modal-close" onclick="closeNlModal('nlSubscribeModal')" aria-label="Close subscribe popup">
@@ -1259,7 +588,7 @@
           </button>
         </div>
         <div class="nl-modal-footnote">
-          By subscribing you agree to our <a onclick="closeNlModal('nlSubscribeModal'); navigateTo('privacy')">Privacy Policy</a>.
+          By subscribing you agree to our <button type="button" class="link-btn" onclick="closeNlModal('nlSubscribeModal'); navigateTo('privacy')">Privacy Policy</button>.
         </div>
       </div>
 
@@ -1276,7 +605,7 @@
     </div>
   </div>
 
-  <!-- ===== UNSUBSCRIBE POPUP ===== -->
+  <!-- UNSUBSCRIBE POPUP -->
   <div class="nl-modal-overlay" id="nlUnsubscribeModal" role="dialog" aria-modal="true" aria-labelledby="nlUnsubTitle">
     <div class="nl-modal-card">
       <button class="nl-modal-close" onclick="closeNlModal('nlUnsubscribeModal')" aria-label="Close unsubscribe popup">
@@ -1300,7 +629,7 @@
           </button>
         </div>
         <div class="nl-modal-footnote">
-          Changed your mind? <a onclick="closeNlModal('nlUnsubscribeModal'); openSubscribeModal();">Resubscribe here</a>.
+          Changed your mind? <button type="button" class="link-btn" onclick="closeNlModal('nlUnsubscribeModal'); openSubscribeModal();">Resubscribe here</button>.
         </div>
       </div>
 
@@ -1320,21 +649,18 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="toast-message">
     <i class="fas fa-check-circle"></i>
     <span id="toastText">Action completed</span>
   </div>
 
   <script>
-    // Real-time data
     let msgCount = 2400;
     let onlineCount = 128;
     let channelCount = 18;
     let responseRate = 92;
     let subscriberCount = 12000;
 
-    // Navigation handler
     function navigateTo(destination) {
       const messages = {
         'home': '🏠 Welcome back to DirectMessage',
@@ -1357,11 +683,7 @@
         'social/linkedin': '💼 Connect on LinkedIn',
         'social/discord': '💬 Join our Discord community'
       };
-
-      const message = messages[destination] || `📍 ${destination.replace('/', ' · ')}`;
-      showToast(message);
-      console.log(`Navigation: ${destination}`);
-      
+      showToast(messages[destination] || `📍 ${destination.replace('/', ' · ')}`);
       if (destination === 'inbox' || destination === 'messages') {
         msgCount += Math.floor(Math.random() * 10);
         document.getElementById('msgCount').textContent = (msgCount / 1000).toFixed(1) + 'k';
@@ -1376,37 +698,22 @@
       }
     }
 
-    // Open compose modal
     function openCompose() {
       document.getElementById('composeModal').classList.add('active');
       document.getElementById('composeTo').value = '';
       document.getElementById('composeSubject').value = '';
       document.getElementById('composeMessage').value = '';
-      setTimeout(() => {
-        document.getElementById('composeTo').focus();
-      }, 100);
+      setTimeout(() => document.getElementById('composeTo').focus(), 100);
     }
+    function closeCompose() { document.getElementById('composeModal').classList.remove('active'); }
 
-    // Close compose modal
-    function closeCompose() {
-      document.getElementById('composeModal').classList.remove('active');
-    }
-
-    // Send message
     function sendMessage() {
       const to = document.getElementById('composeTo').value.trim();
       const subject = document.getElementById('composeSubject').value.trim();
       const message = document.getElementById('composeMessage').value.trim();
-      
-      if (!to) {
-        showToast('⚠️ Please enter a recipient');
-        return;
-      }
-      if (!message) {
-        showToast('⚠️ Please enter a message');
-        return;
-      }
-      
+      if (!to) { showToast('⚠️ Please enter a recipient'); return; }
+      if (!message) { showToast('⚠️ Please enter a message'); return; }
+
       const msgList = document.getElementById('msgList');
       const initials = to.split(' ').map(word => word[0]).join('').toUpperCase().slice(0, 2);
       const newMsg = document.createElement('div');
@@ -1421,57 +728,33 @@
         <span class="msg-time">Just now</span>
       `;
       msgList.insertBefore(newMsg, msgList.firstChild);
-      
       msgCount += 1;
       document.getElementById('msgCount').textContent = (msgCount / 1000).toFixed(1) + 'k';
-      
       showToast('✅ Message sent to ' + to + '!');
       closeCompose();
     }
 
-    // Open message
     function openMessage(name, text) {
       showToast('💬 Opening conversation with ' + name + ' — "' + text.substring(0, 40) + '..."');
     }
 
-    // Toast system
     function showToast(message) {
       const toast = document.getElementById('toast');
-      const toastText = document.getElementById('toastText');
-      toastText.textContent = message;
+      document.getElementById('toastText').textContent = message;
       toast.classList.add('show');
-      
-      if (window.toastTimeout) {
-        clearTimeout(window.toastTimeout);
-      }
-      
-      window.toastTimeout = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2800);
+      if (window.toastTimeout) clearTimeout(window.toastTimeout);
+      window.toastTimeout = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    // ===== NEWSLETTER STORAGE + VALIDATION =====
     const NL_STORAGE_KEY = 'directmessage_subscribers';
-
     function getNlSubscribers() {
-      try {
-        return JSON.parse(localStorage.getItem(NL_STORAGE_KEY) || '{}');
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(NL_STORAGE_KEY) || '{}'); } catch { return {}; }
     }
-
     function saveNlSubscribers(map) {
-      try {
-        localStorage.setItem(NL_STORAGE_KEY, JSON.stringify(map));
-      } catch (e) {}
+      try { localStorage.setItem(NL_STORAGE_KEY, JSON.stringify(map)); } catch {}
     }
+    function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
 
-    function isValidEmail(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    }
-
-    // ===== POPUP OPEN / CLOSE =====
     function openNlModal(id) {
       const overlay = document.getElementById(id);
       if (!overlay) return;
@@ -1480,43 +763,31 @@
       const firstInput = overlay.querySelector('input');
       if (firstInput) setTimeout(() => firstInput.focus(), 200);
     }
-
     function closeNlModal(id) {
       const overlay = document.getElementById(id);
       if (!overlay) return;
       overlay.classList.remove('active');
       document.body.style.overflow = '';
     }
-
-    // Close popups on backdrop click
     document.querySelectorAll('.nl-modal-overlay').forEach(overlay => {
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closeNlModal(overlay.id);
-      });
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) closeNlModal(overlay.id); });
     });
-
-    // Close popups on Escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        document.querySelectorAll('.nl-modal-overlay.active').forEach(overlay => {
-          closeNlModal(overlay.id);
-        });
+        document.querySelectorAll('.nl-modal-overlay.active').forEach(o => closeNlModal(o.id));
       }
     });
 
-    // ===== SUBSCRIBE LOGIC =====
-    // Production endpoint: https://directmessage.app/subscribe
+    // ✅ SUBSCRIBE POPUP
     function openSubscribeModal() {
       const mainEmail = document.getElementById('emailInput').value.trim();
       document.getElementById('nlSubFormState').style.display = '';
       document.getElementById('nlSubSuccessState').style.display = 'none';
       document.getElementById('nlSubEmail').value = mainEmail;
       document.getElementById('nlSubName').value = '';
-
       const btn = document.getElementById('nlSubSubmit');
       btn.disabled = false;
       btn.innerHTML = '<i class="fas fa-paper-plane"></i> Subscribe';
-
       openNlModal('nlSubscribeModal');
     }
 
@@ -1525,32 +796,18 @@
       const name = document.getElementById('nlSubName').value.trim();
       const btn = document.getElementById('nlSubSubmit');
 
-      if (!email) {
-        showToast('⚠️ Please enter your email address');
-        document.getElementById('nlSubEmail').focus();
-        return;
-      }
-      if (!isValidEmail(email)) {
-        showToast('⚠️ Please enter a valid email address');
-        document.getElementById('nlSubEmail').focus();
-        return;
-      }
+      if (!email) { showToast('⚠️ Please enter your email address'); document.getElementById('nlSubEmail').focus(); return; }
+      if (!isValidEmail(email)) { showToast('⚠️ Please enter a valid email address'); document.getElementById('nlSubEmail').focus(); return; }
 
       btn.disabled = true;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing…';
 
-      // Simulated API call — swap for:
-      // fetch('https://directmessage.app/subscribe', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email, name }) })
+      // Production endpoint: https://directmessage.app/subscribe
       setTimeout(() => {
         const subs = getNlSubscribers();
         const key = email.toLowerCase();
         const existing = !!subs[key];
-
-        subs[key] = {
-          name: name || null,
-          subscribedAt: new Date().toISOString(),
-          status: 'subscribed'
-        };
+        subs[key] = { name: name || null, subscribedAt: new Date().toISOString(), status: 'subscribed' };
         saveNlSubscribers(subs);
 
         document.getElementById('nlSubFormState').style.display = 'none';
@@ -1567,19 +824,14 @@
       }, 850);
     }
 
-    // ===== UNSUBSCRIBE LOGIC =====
-    // Production endpoint: https://directmessage.app/unsubscribe
-    function openUnsubscribeModal(event) {
-      if (event) event.preventDefault();
-
+    // ✅ UNSUBSCRIBE POPUP
+    function openUnsubscribeModal() {
       document.getElementById('nlUnsubFormState').style.display = '';
       document.getElementById('nlUnsubSuccessState').style.display = 'none';
       document.getElementById('nlUnsubEmail').value = '';
-
       const btn = document.getElementById('nlUnsubSubmit');
       btn.disabled = false;
       btn.innerHTML = '<i class="fas fa-user-minus"></i> Unsubscribe';
-
       openNlModal('nlUnsubscribeModal');
     }
 
@@ -1587,20 +839,11 @@
       const email = document.getElementById('nlUnsubEmail').value.trim();
       const btn = document.getElementById('nlUnsubSubmit');
 
-      if (!email) {
-        showToast('⚠️ Please enter the email you subscribed with');
-        document.getElementById('nlUnsubEmail').focus();
-        return;
-      }
-      if (!isValidEmail(email)) {
-        showToast('⚠️ Please enter a valid email address');
-        document.getElementById('nlUnsubEmail').focus();
-        return;
-      }
+      if (!email) { showToast('⚠️ Please enter the email you subscribed with'); document.getElementById('nlUnsubEmail').focus(); return; }
+      if (!isValidEmail(email)) { showToast('⚠️ Please enter a valid email address'); document.getElementById('nlUnsubEmail').focus(); return; }
 
       const subs = getNlSubscribers();
       const key = email.toLowerCase();
-
       if (!subs[key] || subs[key].status === 'unsubscribed') {
         showToast('ℹ️ This email is not on our mailing list');
         document.getElementById('nlUnsubEmail').focus();
@@ -1610,8 +853,7 @@
       btn.disabled = true;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Unsubscribing…';
 
-      // Simulated API call — swap for:
-      // fetch('https://directmessage.app/unsubscribe', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email }) })
+      // Production endpoint: https://directmessage.app/unsubscribe
       setTimeout(() => {
         subs[key].status = 'unsubscribed';
         subs[key].unsubscribedAt = new Date().toISOString();
@@ -1630,68 +872,78 @@
       }, 850);
     }
 
-    // Legacy handler kept for compatibility — opens the subscribe popup
-    function handleSubscribe() {
-      openSubscribeModal();
-    }
-
-    // Enter key on the main email input opens the subscribe popup
     document.getElementById('emailInput').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        openSubscribeModal();
-      }
+      if (e.key === 'Enter') { e.preventDefault(); openSubscribeModal(); }
     });
-
-    // Enter key inside popup inputs submits
     document.getElementById('nlSubEmail').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        submitSubscribe();
-      }
+      if (e.key === 'Enter') { e.preventDefault(); submitSubscribe(); }
     });
-
     document.getElementById('nlUnsubEmail').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        submitUnsubscribe();
-      }
+      if (e.key === 'Enter') { e.preventDefault(); submitUnsubscribe(); }
     });
 
-    // Close compose modal on overlay click
+    // Compose modal close handlers
     document.getElementById('composeModal').addEventListener('click', function(e) {
-      if (e.target === this) {
-        closeCompose();
-      }
+      if (e.target === this) closeCompose();
     });
-
-    // Keyboard shortcut: Escape to close compose modal
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && document.getElementById('composeModal').classList.contains('active')) {
-        closeCompose();
-      }
+      if (e.key === 'Escape' && document.getElementById('composeModal').classList.contains('active')) closeCompose();
     });
 
-    // Real-time updates simulation
+    // Real-time simulation
     setInterval(() => {
       onlineCount += Math.floor(Math.random() * 3) - 1;
       if (onlineCount < 50) onlineCount = 50;
       document.getElementById('onlineCount').textContent = onlineCount;
-      
+
       responseRate += (Math.random() * 2 - 1);
       responseRate = Math.min(99, Math.max(85, responseRate));
       document.getElementById('responseRate').textContent = Math.round(responseRate) + '%';
-      
+
       if (Math.random() > 0.7) {
         msgCount += Math.floor(Math.random() * 3);
         document.getElementById('msgCount').textContent = (msgCount / 1000).toFixed(1) + 'k';
       }
     }, 5000);
 
-    console.log('💬 DirectMessage · Neumorphic Design · All interactive!');
-    console.log('✨ Click any card, button, or link to explore.');
-    console.log('📝 Use the Compose button to send real messages.');
-    console.log('🔗 Subscribe popup → https://directmessage.app/subscribe · Unsubscribe popup → https://directmessage.app/unsubscribe');
+    // ✅ Canvas fallback favicon (forces icon if browser cached the default globe)
+    (function drawFallbackFavicon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 64; c.height = 64;
+        const ctx = c.getContext('2d');
+        // Soft neumorphic background
+        ctx.fillStyle = '#e0e5ec';
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(0, 0, 64, 64, 16) : ctx.rect(0, 0, 64, 64);
+        ctx.fill();
+        // Chat bubble
+        ctx.fillStyle = '#6c7a9e';
+        ctx.beginPath();
+        ctx.moveTo(32, 16);
+        ctx.bezierCurveTo(21, 16, 13, 23, 13, 32);
+        ctx.bezierCurveTo(13, 37, 16, 41, 20, 44);
+        ctx.lineTo(20, 51);
+        ctx.lineTo(27, 47);
+        ctx.bezierCurveTo(29, 48, 30.5, 48, 32, 48);
+        ctx.bezierCurveTo(43, 48, 51, 41, 51, 32);
+        ctx.bezierCurveTo(51, 23, 43, 16, 32, 16);
+        ctx.closePath();
+        ctx.fill();
+        // Three dots
+        ctx.fillStyle = '#eef2f7';
+        [[24,32],[32,32],[40,32]].forEach(([x,y]) => {
+          ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI * 2); ctx.fill();
+        });
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/png';
+        link.href = c.toDataURL('image/png');
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
+
+    console.log('💬 DirectMessage · Fixed favicon + popup endpoints (directmessage.app)');
   </script>
 </body>
 </html>
