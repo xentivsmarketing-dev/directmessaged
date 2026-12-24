@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DirectMessage · Neumorphic Design</title>
+  <!-- Favicon: neumorphic chat-bubble emblem -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23eef2f7'/%3E%3Cstop offset='100%25' stop-color='%23d5dbe6'/%3E%3C/linearGradient%3E%3ClinearGradient id='accent' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238a9bb8'/%3E%3Cstop offset='100%25' stop-color='%236c7a9e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='14.5' fill='none' stroke='rgba(255,255,255,0.7)' stroke-width='1.2'/%3E%3Cpath d='M32 16 C21 16 13 23 13 32 C13 37 16 41 20 44 L20 51 L27 47 C29 48 30.5 48 32 48 C43 48 51 41 51 32 C51 23 43 16 32 16 Z' fill='url(%23accent)'/%3E%3Ccircle cx='24' cy='32' r='2.6' fill='%23eef2f7'/%3E%3Ccircle cx='32' cy='32' r='2.6' fill='%23eef2f7'/%3E%3Ccircle cx='40' cy='32' r='2.6' fill='%23eef2f7'/%3E%3C/svg%3E" />
   <!-- Font & Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
@@ -728,6 +730,239 @@
       color: #6c7a9e;
     }
 
+    /* ===== NEWSLETTER POPUP MODALS (neumorphic) ===== */
+    .nl-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 45, 63, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .nl-modal-overlay.active {
+      display: flex;
+    }
+
+    .nl-modal-card {
+      background: #e0e5ec;
+      border-radius: 44px;
+      padding: 2.4rem 2.2rem;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 14px 14px 28px rgba(163, 177, 198, 0.65),
+                  -14px -14px 28px rgba(255, 255, 255, 0.95);
+      position: relative;
+      animation: nlModalIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes nlModalIn {
+      from { transform: scale(0.9) translateY(24px); opacity: 0; }
+      to   { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .nl-modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: #e0e5ec;
+      color: #6a6a7e;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.5),
+                  -4px -4px 8px rgba(255, 255, 255, 0.9);
+      transition: 0.2s;
+    }
+
+    .nl-modal-close:hover {
+      color: #2d2d3f;
+      transform: rotate(90deg);
+    }
+
+    .nl-modal-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.1rem;
+      background: #e0e5ec;
+      color: #6c7a9e;
+      box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.5),
+                  inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+    }
+
+    .nl-modal-icon.danger {
+      color: #b05a6a;
+      box-shadow: inset 4px 4px 8px rgba(176, 90, 106, 0.18),
+                  inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+    }
+
+    .nl-modal-card h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #2d2d3f;
+      margin-bottom: 0.45rem;
+    }
+
+    .nl-modal-card p.nl-modal-desc {
+      font-size: 0.92rem;
+      color: #4a4a5e;
+      line-height: 1.55;
+      margin-bottom: 1.3rem;
+    }
+
+    .nl-modal-field {
+      margin-bottom: 1rem;
+    }
+
+    .nl-modal-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #4a4a5e;
+      margin-bottom: 0.4rem;
+    }
+
+    .nl-modal-field input {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border: none;
+      border-radius: 18px;
+      background: #e0e5ec;
+      color: #2d2d3f;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: inset 4px 4px 10px rgba(163, 177, 198, 0.5),
+                  inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+      transition: 0.2s;
+    }
+
+    .nl-modal-field input::placeholder {
+      color: #8a8a9e;
+    }
+
+    .nl-modal-field input:focus {
+      box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.6),
+                  inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    .nl-modal-actions {
+      display: flex;
+      gap: 0.9rem;
+      margin-top: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nl-modal-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 0.85rem 1.4rem;
+      border: none;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.15s ease;
+      background: #e0e5ec;
+      color: #2d2d3f;
+      box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
+                  -6px -6px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .nl-modal-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .nl-modal-btn:active {
+      box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.6),
+                  inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+      transform: scale(0.98);
+    }
+
+    .nl-modal-btn.primary {
+      background: #6c7a9e;
+      color: #fff;
+    }
+
+    .nl-modal-btn.primary:hover {
+      background: #5d6b8f;
+    }
+
+    .nl-modal-btn.danger {
+      background: #b05a6a;
+      color: #fff;
+    }
+
+    .nl-modal-btn.danger:hover {
+      background: #9a4a5a;
+    }
+
+    .nl-modal-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .nl-modal-footnote {
+      margin-top: 0.9rem;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #6a6a7e;
+    }
+
+    .nl-modal-footnote a {
+      color: #6c7a9e;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nl-modal-footnote a:hover {
+      text-decoration: underline;
+    }
+
+    .nl-modal-success {
+      text-align: center;
+    }
+
+    .nl-modal-success .nl-modal-icon {
+      margin: 0 auto 1.1rem;
+      border-radius: 50%;
+      width: 68px;
+      height: 68px;
+      color: #4e8a6a;
+      box-shadow: inset 4px 4px 8px rgba(78, 138, 106, 0.18),
+                  inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+    }
+
+    .nl-modal-success p {
+      color: #4a4a5e;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+
     /* Responsive */
     @media (max-width: 1024px) {
       .hero-grid {
@@ -795,6 +1030,13 @@
       .msg-item {
         flex-wrap: wrap;
         gap: 0.8rem;
+      }
+      .nl-modal-card {
+        padding: 1.8rem 1.4rem;
+        border-radius: 34px;
+      }
+      .nl-modal-actions {
+        flex-direction: column;
       }
     }
   </style>
@@ -928,7 +1170,7 @@
       <p>Get product updates, tips, and exclusive early access to new features.</p>
       <div class="newsletter-box">
         <input type="email" id="emailInput" placeholder="Enter your email" />
-        <button class="btn-subscribe" onclick="handleSubscribe()">
+        <button class="btn-subscribe" onclick="openSubscribeModal()">
           <i class="fas fa-paper-plane"></i> Subscribe
         </button>
       </div>
@@ -949,6 +1191,7 @@
         <a href="#" onclick="navigateTo('privacy')">Privacy</a>
         <a href="#" onclick="navigateTo('security')">Security</a>
         <a href="#" onclick="navigateTo('help')">Help</a>
+        <a href="#" onclick="openUnsubscribeModal(event)">Unsubscribe</a>
       </div>
       <div class="footer-social">
         <a href="#" onclick="navigateTo('social/twitter')"><i class="fab fa-x-twitter"></i></a>
@@ -984,6 +1227,95 @@
         <button class="neu-btn neu-btn-primary" onclick="sendMessage()">
           <i class="fas fa-paper-plane"></i> Send
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUBSCRIBE POPUP ===== -->
+  <div class="nl-modal-overlay" id="nlSubscribeModal" role="dialog" aria-modal="true" aria-labelledby="nlSubTitle">
+    <div class="nl-modal-card">
+      <button class="nl-modal-close" onclick="closeNlModal('nlSubscribeModal')" aria-label="Close subscribe popup">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div id="nlSubFormState">
+        <div class="nl-modal-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <h2 id="nlSubTitle">Subscribe to updates</h2>
+        <p class="nl-modal-desc">Get product news, tips, and early access to new features. No spam — unsubscribe anytime.</p>
+
+        <div class="nl-modal-field">
+          <label for="nlSubEmail">Email address</label>
+          <input type="email" id="nlSubEmail" placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="nl-modal-field">
+          <label for="nlSubName">First name <span style="opacity:0.55;">(optional)</span></label>
+          <input type="text" id="nlSubName" placeholder="Alex" autocomplete="given-name" />
+        </div>
+
+        <div class="nl-modal-actions">
+          <button class="nl-modal-btn" onclick="closeNlModal('nlSubscribeModal')">Cancel</button>
+          <button class="nl-modal-btn primary" id="nlSubSubmit" onclick="submitSubscribe()">
+            <i class="fas fa-paper-plane"></i> Subscribe
+          </button>
+        </div>
+        <div class="nl-modal-footnote">
+          By subscribing you agree to our <a onclick="closeNlModal('nlSubscribeModal'); navigateTo('privacy')">Privacy Policy</a>.
+        </div>
+      </div>
+
+      <div id="nlSubSuccessState" class="nl-modal-success" style="display:none;">
+        <div class="nl-modal-icon"><i class="fas fa-check"></i></div>
+        <h2>You're in! 🎉</h2>
+        <p id="nlSubSuccessText">Welcome to DirectMessage. Check your inbox for a confirmation email.</p>
+        <div class="nl-modal-actions">
+          <button class="nl-modal-btn primary" onclick="closeNlModal('nlSubscribeModal')">
+            <i class="fas fa-check"></i> Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== UNSUBSCRIBE POPUP ===== -->
+  <div class="nl-modal-overlay" id="nlUnsubscribeModal" role="dialog" aria-modal="true" aria-labelledby="nlUnsubTitle">
+    <div class="nl-modal-card">
+      <button class="nl-modal-close" onclick="closeNlModal('nlUnsubscribeModal')" aria-label="Close unsubscribe popup">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div id="nlUnsubFormState">
+        <div class="nl-modal-icon danger"><i class="fas fa-user-minus"></i></div>
+        <h2 id="nlUnsubTitle">Unsubscribe</h2>
+        <p class="nl-modal-desc">Sorry to see you go. Enter the email you subscribed with and we'll remove you from all communications immediately.</p>
+
+        <div class="nl-modal-field">
+          <label for="nlUnsubEmail">Subscribed email address</label>
+          <input type="email" id="nlUnsubEmail" placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="nl-modal-actions">
+          <button class="nl-modal-btn" onclick="closeNlModal('nlUnsubscribeModal')">Keep me subscribed</button>
+          <button class="nl-modal-btn danger" id="nlUnsubSubmit" onclick="submitUnsubscribe()">
+            <i class="fas fa-user-minus"></i> Unsubscribe
+          </button>
+        </div>
+        <div class="nl-modal-footnote">
+          Changed your mind? <a onclick="closeNlModal('nlUnsubscribeModal'); openSubscribeModal();">Resubscribe here</a>.
+        </div>
+      </div>
+
+      <div id="nlUnsubSuccessState" class="nl-modal-success" style="display:none;">
+        <div class="nl-modal-icon"><i class="fas fa-check"></i></div>
+        <h2>You've been unsubscribed</h2>
+        <p id="nlUnsubSuccessText">We've removed this email from our mailing list. You won't receive any further marketing emails from DirectMessage.</p>
+        <div class="nl-modal-actions">
+          <button class="nl-modal-btn" onclick="closeNlModal('nlUnsubscribeModal')">
+            <i class="fas fa-check"></i> Close
+          </button>
+          <button class="nl-modal-btn primary" onclick="closeNlModal('nlUnsubscribeModal'); openSubscribeModal();">
+            <i class="fas fa-rotate-left"></i> Resubscribe
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1030,7 +1362,6 @@
       showToast(message);
       console.log(`Navigation: ${destination}`);
       
-      // Update real-time data on certain actions
       if (destination === 'inbox' || destination === 'messages') {
         msgCount += Math.floor(Math.random() * 10);
         document.getElementById('msgCount').textContent = (msgCount / 1000).toFixed(1) + 'k';
@@ -1076,7 +1407,6 @@
         return;
       }
       
-      // Add to message list
       const msgList = document.getElementById('msgList');
       const initials = to.split(' ').map(word => word[0]).join('').toUpperCase().slice(0, 2);
       const newMsg = document.createElement('div');
@@ -1092,7 +1422,6 @@
       `;
       msgList.insertBefore(newMsg, msgList.firstChild);
       
-      // Update count
       msgCount += 1;
       document.getElementById('msgCount').textContent = (msgCount / 1000).toFixed(1) + 'k';
       
@@ -1121,47 +1450,222 @@
       }, 2800);
     }
 
-    // Newsletter handler
-    function handleSubscribe() {
-      const emailInput = document.getElementById('emailInput');
-      const email = emailInput.value.trim();
-      
-      if (!email) {
-        showToast('⚠️ Please enter your email address');
-        emailInput.focus();
-        return;
+    // ===== NEWSLETTER STORAGE + VALIDATION =====
+    const NL_STORAGE_KEY = 'directmessage_subscribers';
+
+    function getNlSubscribers() {
+      try {
+        return JSON.parse(localStorage.getItem(NL_STORAGE_KEY) || '{}');
+      } catch (e) {
+        return {};
       }
-      
-      if (!email.includes('@') || !email.includes('.')) {
-        showToast('⚠️ Please enter a valid email address');
-        emailInput.focus();
-        return;
-      }
-      
-      subscriberCount += 1;
-      document.getElementById('subCount').textContent = subscriberCount.toLocaleString() + '+';
-      
-      showToast('✅ Subscribed! Check your inbox for updates 🎉');
-      emailInput.value = '';
-      emailInput.blur();
     }
 
-    // Enter key for email
-    document.getElementById('emailInput').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        handleSubscribe();
+    function saveNlSubscribers(map) {
+      try {
+        localStorage.setItem(NL_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // ===== POPUP OPEN / CLOSE =====
+    function openNlModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      const firstInput = overlay.querySelector('input');
+      if (firstInput) setTimeout(() => firstInput.focus(), 200);
+    }
+
+    function closeNlModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close popups on backdrop click
+    document.querySelectorAll('.nl-modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeNlModal(overlay.id);
+      });
+    });
+
+    // Close popups on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.nl-modal-overlay.active').forEach(overlay => {
+          closeNlModal(overlay.id);
+        });
       }
     });
 
-    // Close modal on overlay click
+    // ===== SUBSCRIBE LOGIC =====
+    // Production endpoint: https://directmessage.app/subscribe
+    function openSubscribeModal() {
+      const mainEmail = document.getElementById('emailInput').value.trim();
+      document.getElementById('nlSubFormState').style.display = '';
+      document.getElementById('nlSubSuccessState').style.display = 'none';
+      document.getElementById('nlSubEmail').value = mainEmail;
+      document.getElementById('nlSubName').value = '';
+
+      const btn = document.getElementById('nlSubSubmit');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Subscribe';
+
+      openNlModal('nlSubscribeModal');
+    }
+
+    function submitSubscribe() {
+      const email = document.getElementById('nlSubEmail').value.trim();
+      const name = document.getElementById('nlSubName').value.trim();
+      const btn = document.getElementById('nlSubSubmit');
+
+      if (!email) {
+        showToast('⚠️ Please enter your email address');
+        document.getElementById('nlSubEmail').focus();
+        return;
+      }
+      if (!isValidEmail(email)) {
+        showToast('⚠️ Please enter a valid email address');
+        document.getElementById('nlSubEmail').focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing…';
+
+      // Simulated API call — swap for:
+      // fetch('https://directmessage.app/subscribe', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email, name }) })
+      setTimeout(() => {
+        const subs = getNlSubscribers();
+        const key = email.toLowerCase();
+        const existing = !!subs[key];
+
+        subs[key] = {
+          name: name || null,
+          subscribedAt: new Date().toISOString(),
+          status: 'subscribed'
+        };
+        saveNlSubscribers(subs);
+
+        document.getElementById('nlSubFormState').style.display = 'none';
+        document.getElementById('nlSubSuccessState').style.display = '';
+        document.getElementById('nlSubSuccessText').textContent = existing
+          ? `${email} was already subscribed — we've refreshed your subscription. Welcome back! 🎉`
+          : `Welcome to the DirectMessage community, ${name || email}! Check your inbox for a confirmation email.`;
+
+        subscriberCount += existing ? 0 : 1;
+        document.getElementById('subCount').textContent = subscriberCount.toLocaleString() + '+';
+
+        showToast('✅ Subscribed! Check your inbox for updates 🎉');
+        console.log('Subscribe → https://directmessage.app/subscribe', { email, name });
+      }, 850);
+    }
+
+    // ===== UNSUBSCRIBE LOGIC =====
+    // Production endpoint: https://directmessage.app/unsubscribe
+    function openUnsubscribeModal(event) {
+      if (event) event.preventDefault();
+
+      document.getElementById('nlUnsubFormState').style.display = '';
+      document.getElementById('nlUnsubSuccessState').style.display = 'none';
+      document.getElementById('nlUnsubEmail').value = '';
+
+      const btn = document.getElementById('nlUnsubSubmit');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-user-minus"></i> Unsubscribe';
+
+      openNlModal('nlUnsubscribeModal');
+    }
+
+    function submitUnsubscribe() {
+      const email = document.getElementById('nlUnsubEmail').value.trim();
+      const btn = document.getElementById('nlUnsubSubmit');
+
+      if (!email) {
+        showToast('⚠️ Please enter the email you subscribed with');
+        document.getElementById('nlUnsubEmail').focus();
+        return;
+      }
+      if (!isValidEmail(email)) {
+        showToast('⚠️ Please enter a valid email address');
+        document.getElementById('nlUnsubEmail').focus();
+        return;
+      }
+
+      const subs = getNlSubscribers();
+      const key = email.toLowerCase();
+
+      if (!subs[key] || subs[key].status === 'unsubscribed') {
+        showToast('ℹ️ This email is not on our mailing list');
+        document.getElementById('nlUnsubEmail').focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Unsubscribing…';
+
+      // Simulated API call — swap for:
+      // fetch('https://directmessage.app/unsubscribe', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email }) })
+      setTimeout(() => {
+        subs[key].status = 'unsubscribed';
+        subs[key].unsubscribedAt = new Date().toISOString();
+        saveNlSubscribers(subs);
+
+        document.getElementById('nlUnsubFormState').style.display = 'none';
+        document.getElementById('nlUnsubSuccessState').style.display = '';
+        document.getElementById('nlUnsubSuccessText').textContent =
+          `We've removed ${email} from our mailing list. You won't receive any further marketing emails from DirectMessage.`;
+
+        subscriberCount = Math.max(0, subscriberCount - 1);
+        document.getElementById('subCount').textContent = subscriberCount.toLocaleString() + '+';
+
+        showToast('✅ You have been unsubscribed');
+        console.log('Unsubscribe → https://directmessage.app/unsubscribe', { email });
+      }, 850);
+    }
+
+    // Legacy handler kept for compatibility — opens the subscribe popup
+    function handleSubscribe() {
+      openSubscribeModal();
+    }
+
+    // Enter key on the main email input opens the subscribe popup
+    document.getElementById('emailInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        openSubscribeModal();
+      }
+    });
+
+    // Enter key inside popup inputs submits
+    document.getElementById('nlSubEmail').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitSubscribe();
+      }
+    });
+
+    document.getElementById('nlUnsubEmail').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitUnsubscribe();
+      }
+    });
+
+    // Close compose modal on overlay click
     document.getElementById('composeModal').addEventListener('click', function(e) {
       if (e.target === this) {
         closeCompose();
       }
     });
 
-    // Keyboard shortcut: Escape to close modal
+    // Keyboard shortcut: Escape to close compose modal
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && document.getElementById('composeModal').classList.contains('active')) {
         closeCompose();
@@ -1170,17 +1674,14 @@
 
     // Real-time updates simulation
     setInterval(() => {
-      // Randomly update online count
       onlineCount += Math.floor(Math.random() * 3) - 1;
       if (onlineCount < 50) onlineCount = 50;
       document.getElementById('onlineCount').textContent = onlineCount;
       
-      // Randomly update response rate
       responseRate += (Math.random() * 2 - 1);
       responseRate = Math.min(99, Math.max(85, responseRate));
       document.getElementById('responseRate').textContent = Math.round(responseRate) + '%';
       
-      // Update message count slightly
       if (Math.random() > 0.7) {
         msgCount += Math.floor(Math.random() * 3);
         document.getElementById('msgCount').textContent = (msgCount / 1000).toFixed(1) + 'k';
@@ -1190,6 +1691,7 @@
     console.log('💬 DirectMessage · Neumorphic Design · All interactive!');
     console.log('✨ Click any card, button, or link to explore.');
     console.log('📝 Use the Compose button to send real messages.');
+    console.log('🔗 Subscribe popup → https://directmessage.app/subscribe · Unsubscribe popup → https://directmessage.app/unsubscribe');
   </script>
 </body>
 </html>
